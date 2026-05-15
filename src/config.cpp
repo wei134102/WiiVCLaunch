@@ -4,6 +4,9 @@
 #include "logger.h"
 #include "notifications.h"
 
+#include <notifications/notifications.h>
+#include <string>
+
 #include <wups.h>
 #include <wups/config/WUPSConfigItemBoolean.h>
 #include <wups/config/WUPSConfigItemMultipleValues.h>
@@ -64,9 +67,15 @@ void multipleValueItemCallback(ConfigItemMultipleValues *item, uint32_t newValue
 
 void languageChangedCallback(ConfigItemMultipleValues *item, uint32_t newValue)
 {
+    (void)item;
     sLanguageSetting = static_cast<Language>(newValue);
     setLanguage(sLanguageSetting);
     WUPSStorageAPI::Store(LANGUAGE_CONFIG_ID, sLanguageSetting);
+
+    // 不用 thread_local：会生成 WUPS fixRelocations 不支持的 TLS 重定位。
+    static std::string languageChangeNoticeStorage;
+    languageChangeNoticeStorage.assign(getTranslatedStrings().language_config_menu_refresh_notice);
+    NotificationModule_AddInfoNotification(languageChangeNoticeStorage.c_str());
 }
 
 WUPSConfigAPICallbackStatus ConfigMenuOpenedCallback(WUPSConfigCategoryHandle rootHandle)
@@ -219,14 +228,16 @@ WUPSConfigAPICallbackStatus ConfigMenuOpenedCallback(WUPSConfigCategoryHandle ro
 
         // Language
         constexpr WUPSConfigItemMultipleValues::ValuePair languageValues[] = {
-                {Language::English,      "English"},
-                {Language::German,       "Deutsch"},
-                {Language::Spanish,      "Español (Perú)"},
-                {Language::SpanishSpain, "Español (España)"},
-                {Language::System,       "System"}};
+                {Language::English,           "English"},
+                {Language::German,            "Deutsch"},
+                {Language::Spanish,           "Español (Perú)"},
+                {Language::SpanishSpain,      "Español (España)"},
+                {Language::ChineseSimplified, "简体中文"},
+                {Language::ChineseTraditional, "繁體中文"},
+                {Language::System,            "System"}};
 
         otherSettings.add(WUPSConfigItemMultipleValues::CreateFromValue(LANGUAGE_CONFIG_ID,
-                                                                        "Language", /* intentionally not translated */
+                                                                        "Language（语言）",
                                                                         Language::System,
                                                                         sLanguageSetting,
                                                                         languageValues,
@@ -234,7 +245,7 @@ WUPSConfigAPICallbackStatus ConfigMenuOpenedCallback(WUPSConfigCategoryHandle ro
 
         root.add(std::move(otherSettings));
     } catch (const std::exception &e) {
-        DEBUG_FUNCTION_LINE_ERR("Exception: %s", e.what());
+        DEBUG_FUNCTION_LINE_ERR("异常: %s", e.what());
         return WUPSCONFIG_API_CALLBACK_RESULT_ERROR;
     }
     return WUPSCONFIG_API_CALLBACK_RESULT_SUCCESS;
@@ -248,7 +259,7 @@ void ConfigMenuClosedCallback()
 
 void initConfig()
 {
-    WUPSConfigAPIOptionsV1 configOptions = {.name = "Wii VC Launch"};
+    WUPSConfigAPIOptionsV1 configOptions = {.name = "Wii VC 启动"};
     WUPSConfigAPI_Init(configOptions, ConfigMenuOpenedCallback, ConfigMenuClosedCallback);
 
     // Load and validate gAutolaunchDRCSupported
@@ -281,7 +292,7 @@ void initConfig()
     }
     if (!resolutionValid) {
         gSetResolution = DEFAULT_SET_RESOLUTION_VALUE;
-        DEBUG_FUNCTION_LINE_ERR("Invalid resolution read from storage. Using default value instead.");
+        DEBUG_FUNCTION_LINE_ERR("从存储读取的分辨率无效，已改用默认值。");
     }
 
     // Load and validate gUseCustomDialogs
@@ -303,7 +314,7 @@ void initConfig()
         }
         if (!resolutionValid) {
             gWiiMenuSetResolution = DEFAULT_WII_MENU_SET_RESOLUTION_VALUE;
-            DEBUG_FUNCTION_LINE_ERR("Invalid resolution read from storage. Using default value instead.");
+            DEBUG_FUNCTION_LINE_ERR("从存储读取的分辨率无效，已改用默认值。");
         }
     }
 

@@ -20,6 +20,9 @@ static constexpr TranslatedStrings es_ES = {
 static constexpr TranslatedStrings en_GB = {
 #include "en_GB.lang"
 };
+static constexpr TranslatedStrings zh_CN = {
+#include "zh_CN.lang"
+};
 
 // https://github.com/PretendoNetwork/Inkay/blob/68afedb5ee07832cd0b57be7f2ea3fd092f80233/common/sysconfig.cpp#L28
 Language getSystemLanguage() {
@@ -29,7 +32,7 @@ Language getSystemLanguage() {
 
     UCHandle handle = UCOpen();
     if (handle < 0) {
-        DEBUG_FUNCTION_LINE_ERR("Error opening UC: %d", handle);
+        DEBUG_FUNCTION_LINE_ERR("打开 UC 失败: %d", handle);
         return Language::English;
     }
 
@@ -47,11 +50,11 @@ Language getSystemLanguage() {
     UCError err = UCReadSysConfig(handle, 1, &settings);
     UCClose(handle);
     if (err != UC_ERROR_OK) {
-        DEBUG_FUNCTION_LINE_ERR("Error reading UC: %d", err);
+        DEBUG_FUNCTION_LINE_ERR("读取 UC 失败: %d", err);
         return Language::English;
     }
 
-    DEBUG_FUNCTION_LINE_VERBOSE("System language found: %d", language);
+    DEBUG_FUNCTION_LINE_VERBOSE("系统语言: %d", language);
     cachedLanguage = language;
     return language;
 }
@@ -63,7 +66,7 @@ MCPRegion getSystemRegion() {
 
     int32_t handle = MCP_Open();
     if (handle < 0) {
-        DEBUG_FUNCTION_LINE_ERR("Error opening MCP: %d", handle);
+        DEBUG_FUNCTION_LINE_ERR("打开 MCP 失败: %d", handle);
         return MCPRegion::MCP_REGION_EUROPE;
     }
 
@@ -71,7 +74,7 @@ MCPRegion getSystemRegion() {
     MCPError err = MCP_GetSysProdSettings(handle, &settings);
     MCP_Close(handle);
     if (err != 0) {
-        DEBUG_FUNCTION_LINE_ERR("Error GetSysProdSettings: %d", err);
+        DEBUG_FUNCTION_LINE_ERR("GetSysProdSettings 失败: %d", err);
         return MCPRegion::MCP_REGION_EUROPE;
     }
 
@@ -105,6 +108,9 @@ const TranslatedStrings& getTranslatedStrings() {
             return es_PE;
         case Language::SpanishSpain:
             return es_ES;
+        case Language::ChineseSimplified:
+        case Language::ChineseTraditional:
+            return zh_CN;
         case Language::English:
         default:
             return en_GB;

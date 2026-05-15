@@ -1,0 +1,57 @@
+.select_a_display_option_more_options = u"\n\n请选择显示方式。\n\n\n\uE07D 更多选项"
+,.select_a_display_option_detect_tv = u"\n\n请选择显示方式。\n\n\n\uE07D 检测电视"
+,.use_drc_as_controller2 = u"使用 \uE087 作为控制器"
+,.tv_only2 = u"仅电视"
+,.tv_and_drc2 = u"电视与 \uE087"
+,.drc_screen_only2 = u"仅 \uE087 屏幕"
+,.autolaunching = "自动启动：%s"
+,.use_gamepad_as_controller = "使用 GamePad 作为控制器"
+,.tv_only = "仅电视"
+,.tv_and_gamepad = "电视与 GamePad"
+,.gamepad_screen_only = "仅 GamePad 屏幕"
+,.gamepad_sensor_bar_enabled = "已开启 GamePad 感应条"
+
+,.wii_vc_settings = "Wii 虚拟主机设置"
+,.wii_mode_settings = "Wii 模式设置"
+,.wuhb_forwarder_settings = "WUHB 转发器设置"
+,.other_settings = "其他设置"
+
+,.autolaunch_drc_supported = "自动启动（支持 \uE087）"
+,.autolaunch_drc_not_supported = "自动启动（不支持 \uE087）"
+,.set_resolution = "设置分辨率"
+,.display_options_order = "显示选项顺序"
+,.use_custom_dialogs = "使用自定义对话框（更改后需重启 Wii U 菜单）"
+,.override_autolaunch = "\uE06B 启动时按住 \uE000 可覆盖自动启动"
+
+,.override_display = "覆盖显示输出"
+
+,.notification_theme = "通知主题"
+,.preserve_sysconf = "启动 Wii VC 游戏时保留 SYSCONF"
+,.permanent_wii_internet_settings = "固定 Wii 互联网设置"
+
+,.select_each_time = "每次询问"
+,.use_drc_as_controller = "使用 \uE087 作为控制器"
+,.tv_and_drc = "电视与 \uE087"
+,.drc_screen_only = "仅 \uE087 屏幕"
+
+,.same_as_wii_u = "与 Wii U 相同"
+,.p480 = "480p"
+,.p480_43 = "480p 4:3"
+,.p720 = "720p"
+,.i480 = "480i（仅非 HDMI）"
+,.i480_43 = "480i 4:3（仅非 HDMI）"
+,.i576 = "576i（非 HDMI，仅 PAL）"
+,.i576_43 = "576i 4:3（非 HDMI，仅 PAL）"
+,.i1080 = "1080i"
+,.p1080 = "1080p"
+
+,.order_default = "默认"
+,.order_recent = "最近使用"
+
+,.do_not_override = "不覆盖"
+
+,.theme_off = "关"
+,.theme_dark = "深色"
+,.theme_light = "浅色"
+
+,.language_config_menu_refresh_notice = "界面语言已更新。请按 B 返回后再进入本插件设置，菜单文字才会刷新。"

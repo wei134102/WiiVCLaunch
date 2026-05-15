@@ -54,3 +54,5 @@
 ,.theme_off = "Off"
 ,.theme_dark = "Dark"
 ,.theme_light = "Light"
+
+,.language_config_menu_refresh_notice = "Sprache geaendert. Bitte diese Plugineinstellungen verlassen und erneut oeffnen, damit alle Menuebeschriftungen aktualisiert werden."

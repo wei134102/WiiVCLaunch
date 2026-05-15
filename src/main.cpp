@@ -26,7 +26,7 @@
 using namespace std::literals;
 
 // Mandatory plugin info
-WUPS_PLUGIN_NAME("Wii VC Launch");
+WUPS_PLUGIN_NAME("Wii VC 启动");
 WUPS_PLUGIN_DESCRIPTION(DESCRIPTION);
 WUPS_PLUGIN_VERSION(VERSION);
 WUPS_PLUGIN_AUTHOR("Lynx64");
@@ -37,8 +37,8 @@ WUPS_USE_WUT_DEVOPTAB();
 // Gets called ONCE when the plugin was loaded
 INITIALIZE_PLUGIN()
 {
-    initConfig();
     initNotifications();
+    initConfig();
     restoreSysconfIfNeeded();
     FunctionPatcher_InitLibrary();
 }
@@ -214,7 +214,7 @@ static const char16_t * displayOptionToString16(int32_t displayOption)
 
 static void showAutolaunchNotification(int32_t displayOption)
 {
-    char text[54];
+    char text[128];
     snprintf(text, sizeof(text), getTranslatedStrings().autolaunching, displayOptionToStringWithoutIcons(displayOption));
     NotificationModule_AddInfoNotification(text);
 }
@@ -262,14 +262,14 @@ static PatchedFunctionHandle sPatchedFunctionHandle1 = 0;
 static PatchedFunctionHandle addFunctionPatch_nn_cmpt_FUN_02002A88(uint32_t address)
 {
     uint32_t physicalAddress = OSEffectiveToPhysical(address);
-    DEBUG_FUNCTION_LINE_INFO("effective %08X, physical %08X", address, physicalAddress);
+    DEBUG_FUNCTION_LINE_INFO("有效地址 %08X，物理地址 %08X", address, physicalAddress);
 
     PatchedFunctionHandle patchedFunctionHandle = 0;
     function_replacement_data_t patchData REPLACE_FUNCTION_VIA_ADDRESS_FOR_PROCESS(nn_cmpt_FUN_02002A88, physicalAddress, address, FP_TARGET_PROCESS_GAME_AND_MENU);
     FunctionPatcherStatus result = FunctionPatcher_AddFunctionPatch(&patchData, &patchedFunctionHandle, nullptr);
 
     if (result != FUNCTION_PATCHER_RESULT_SUCCESS) {
-        DEBUG_FUNCTION_LINE_ERR("AddFunctionPatch returned %d", result);
+        DEBUG_FUNCTION_LINE_ERR("AddFunctionPatch 返回 %d", result);
         return 0;
     }
 
@@ -280,7 +280,7 @@ static void setupPatches_nn_cmpt()
 {
     OSDynLoad_Module cmptModule = nullptr;
     if ((OSDynLoad_IsModuleLoaded("nn_cmpt", &cmptModule) != OS_DYNLOAD_OK) || !cmptModule) {
-        DEBUG_FUNCTION_LINE("nn_cmpt not loaded");
+        DEBUG_FUNCTION_LINE("nn_cmpt 未加载");
         return;
     }
 
@@ -288,7 +288,7 @@ static void setupPatches_nn_cmpt()
     // the closest function symbol before the function we want to patch (.text + 2548h)
     if (OSDynLoad_FindExport(cmptModule, OS_DYNLOAD_EXPORT_FUNC, "CMPTAcctClearInternalState", (void **) &targetFunctionAddress) != OS_DYNLOAD_OK ||
         targetFunctionAddress == 0) {
-        DEBUG_FUNCTION_LINE_ERR("Failed to find export");
+        DEBUG_FUNCTION_LINE_ERR("无法查找导出符号");
         return;
     }
 
@@ -309,7 +309,7 @@ void newRplLoaded(OSDynLoad_Module module, void *userContext, OSDynLoad_NotifyRe
         if (sPatchedFunctionHandle1 != 0) {
             FunctionPatcherStatus removeFunctionPatchResult = FunctionPatcher_RemoveFunctionPatch(sPatchedFunctionHandle1);
             if (removeFunctionPatchResult != FUNCTION_PATCHER_RESULT_SUCCESS) {
-                DEBUG_FUNCTION_LINE_ERR("RemoveFunctionPatch returned %d", removeFunctionPatchResult);
+                DEBUG_FUNCTION_LINE_ERR("RemoveFunctionPatch 返回 %d", removeFunctionPatchResult);
             }
             sPatchedFunctionHandle1 = 0;
         }
@@ -342,7 +342,7 @@ DECL_FUNCTION(int32_t, MCP_TitleList, int32_t handle, uint32_t *outTitleCount, M
 
     if (gUseCustomDialogs && gInWiiUMenu) {
         if (result == 0 && outTitleCount && titleList && size != 0) {
-            DEBUG_FUNCTION_LINE_INFO("Patching MCP_TitleList in Wii U Menu");
+            DEBUG_FUNCTION_LINE_INFO("正在于 Wii U 菜单中修补 MCP_TitleList");
             uint32_t titleCount = *outTitleCount;
             for (uint32_t i = 0; i < titleCount; i++) {
                 if (titleList[i].appType == MCP_APP_TYPE_GAME_WII) titleList[i].appType = MCP_APP_TYPE_GAME;
@@ -682,7 +682,7 @@ ON_APPLICATION_ENDS()
     if (sPatchedFunctionHandle1 != 0) {
         FunctionPatcherStatus removeFunctionPatchResult = FunctionPatcher_RemoveFunctionPatch(sPatchedFunctionHandle1);
         if (removeFunctionPatchResult != FUNCTION_PATCHER_RESULT_SUCCESS) {
-            DEBUG_FUNCTION_LINE_ERR("RemoveFunctionPatch returned %d", removeFunctionPatchResult);
+            DEBUG_FUNCTION_LINE_ERR("RemoveFunctionPatch 返回 %d", removeFunctionPatchResult);
         }
         sPatchedFunctionHandle1 = 0;
     }

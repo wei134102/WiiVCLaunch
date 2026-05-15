@@ -9,7 +9,7 @@ MochaUtilsStatus MountWrapper(const char *mount, const char *dev, const char *mo
         res = Mocha_MountFS(mount, nullptr, mountTo);
     }
     if (res != MOCHA_RESULT_SUCCESS) {
-        DEBUG_FUNCTION_LINE_ERR("Failed to mount %s: %s (%d)",
+        DEBUG_FUNCTION_LINE_ERR("挂载 %s 失败: %s (%d)",
                                 mount,
                                 Mocha_GetStatusStr(res),
                                 res);
@@ -21,7 +21,7 @@ MochaUtilsStatus initMocha()
 {
     auto mochaInitRes = Mocha_InitLibrary();
     if (mochaInitRes != MOCHA_RESULT_SUCCESS) {
-        DEBUG_FUNCTION_LINE_ERR("Failed to init libmocha: %s (%d)",
+        DEBUG_FUNCTION_LINE_ERR("初始化 libmocha 失败: %s (%d)",
                                 Mocha_GetStatusStr(mochaInitRes),
                                 mochaInitRes);
     }

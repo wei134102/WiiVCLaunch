@@ -54,3 +54,5 @@
 ,.theme_off = "Off"
 ,.theme_dark = "Dark"
 ,.theme_light = "Light"
+
+,.language_config_menu_refresh_notice = "Idioma actualizado. Sal de la configuracion de este plugin y vuelve a entrar para actualizar las etiquetas del menu."

@@ -25,7 +25,7 @@ void initNotifications()
 {
     NotificationModuleStatus notifStatus = NotificationModule_InitLibrary();
     if (notifStatus != NOTIFICATION_MODULE_RESULT_SUCCESS) {
-        DEBUG_FUNCTION_LINE_ERR("NotificationModule_InitLibrary returned %s (%d)",
+        DEBUG_FUNCTION_LINE_ERR("NotificationModule_InitLibrary 返回 %s (%d)",
                                 NotificationModule_GetStatusStr(notifStatus),
                                 notifStatus);
         return;

@@ -53,3 +53,5 @@
 ,.theme_off = "Off"
 ,.theme_dark = "Dark"
 ,.theme_light = "Light"
+
+,.language_config_menu_refresh_notice = "Interface language updated. Exit this plugin's settings, then open them again to refresh menu labels."

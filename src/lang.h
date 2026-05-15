@@ -77,6 +77,9 @@ struct TranslatedStrings {
     std::string_view theme_off;
     std::string_view theme_dark;
     std::string_view theme_light;
+
+    /** Hint after changing language in config (menu labels refresh on next open). */
+    std::string_view language_config_menu_refresh_notice;
 };
 
 void setLanguage(Language newLanguage);

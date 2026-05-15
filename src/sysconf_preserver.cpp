@@ -25,7 +25,7 @@ void backupSysconf()
             WUPSStorageAPI::SaveStorage();
         }
     } catch (const std::exception &e) {
-        DEBUG_FUNCTION_LINE_ERR("Copy exception: %s", e.what());
+        DEBUG_FUNCTION_LINE_ERR("复制异常: %s", e.what());
     }
 
     Mocha_UnmountFS("slccmpt01");
@@ -42,11 +42,11 @@ void restoreSysconfIfNeeded()
     try {
         auto fileSize = std::filesystem::file_size(SYSCONF_SD_PATH);
         if (fileSize != 0x4000) {
-            DEBUG_FUNCTION_LINE_ERR("SD's SYSCONF is wrong size, should be 16,384 bytes");
+            DEBUG_FUNCTION_LINE_ERR("SD 卡上的 SYSCONF 大小错误，应为 16384 字节");
             return;
         }
     } catch (const std::exception &e) {
-        DEBUG_FUNCTION_LINE_ERR("File size exception: %s", e.what());
+        DEBUG_FUNCTION_LINE_ERR("读取文件大小异常: %s", e.what());
         return;
     }
 
@@ -68,7 +68,7 @@ void restoreSysconfIfNeeded()
             std::filesystem::remove(SYSCONF_SD_PATH);
         }
     } catch (const std::exception &e) {
-        DEBUG_FUNCTION_LINE_ERR("Copy exception: %s", e.what());
+        DEBUG_FUNCTION_LINE_ERR("复制异常: %s", e.what());
     }
 
     Mocha_UnmountFS("slccmpt01");
